@@ -1,0 +1,6 @@
+{
+  "name": "Shivam Fire - Fire Safety Equipment & Protection Systems",
+  "description": "Leading manufacturer and supplier of certified fire safety equipment, hydrant systems, foam units, nozzles, fire alarms, and emergency protective gear.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
