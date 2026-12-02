@@ -46,47 +46,37 @@ export const HomePage: React.FC<HomePageProps> = ({
 }) => {
   const featuredProducts = PRODUCTS.filter((p) => p.isFeatured).slice(0, 6);
 
-  // Hero Animated Showcase Slides - Featuring High-Resolution Transparent 3D Product Renders
+  // Hero Animated Showcase Slides - Featuring High-Resolution Transparent Product Renders
   const heroSlides = [
     {
-      id: 'fire-extinguisher-suite',
-      name: 'ABC Multipurpose Stored Pressure Fire Extinguisher',
-      modelNumber: 'SF-ABC-6KG-IS',
-      standard: 'IS: 15683 / CE Certified',
-      tag: 'Triple Class A·B·C Protection',
-      specs: 'MAP Dry Chemical Powder · Dual-Zone Pressure Gauge · Helium Leak Tested',
-      image: '/assets/aistudio/hero-product-2.png',
+      id: 'dry-riser-inlet',
+      name: '2-Way Breeching Dry Riser Inlet Valve System',
+      modelNumber: 'SF-DRI-100-2W',
+      standard: 'BS 5041 Part 3 / IS: 904',
+      tag: 'External Perimeter Riser Access',
+      specs: 'Dual 63mm Male Instantaneous Inlets · Spring NRV Check Valves · 1" Brass Drain Valve',
+      image: '/assets/aistudio/DryRyserInlet_f55a8c5f.png',
       badge: 'ISI & BIS Accredited',
     },
     {
-      id: 'fire-hose-reel-drum',
-      name: 'Heavy-Duty Wall Swinging Drum Fire Hose Reel',
-      modelNumber: 'SF-FHR-30-SW',
-      standard: 'IS: 884 Certified',
-      tag: 'Immediate First-Aid Response',
-      specs: '30-Meter Braided High-Pressure Hose · Precision Solid Brass Dual Jet/Spray Nozzle',
-      image: '/assets/aistudio/hero-hose-reel-final.png',
-      badge: 'Heavy-Duty ISO Certified',
+      id: 'jumbo-mayur-curtain-nozzle',
+      name: 'Jumbo Mayur High-Capacity Water Curtain Nozzle',
+      modelNumber: 'SF-JMN-63-CURT',
+      standard: 'IS: 8442 / NFPA 15',
+      tag: 'Thermal Radiation Shielding',
+      specs: 'Dense 180° Vertical Water Curtain · Naval Brass Waterway · Rapid Tank Protection',
+      image: '/assets/aistudio/MayuraCurtainNozzal_c52924ac.png',
+      badge: 'Industrial Hazard Shield',
     },
     {
-      id: 'standpipe-pillar-hydrant',
-      name: 'Standpipe Pillar Fire Hydrant (Twin Outlet Valve)',
-      modelNumber: 'SF-PFH-100-2W',
-      standard: 'IS: 908 / BS 750',
-      tag: 'High-Volume Municipal Flow',
-      specs: 'Twin 63mm Bronze Landing Valves · Seamless Steel Column · Bolted Duckfoot Flange',
-      image: '/assets/aistudio/hero-hydrant-post-clean.png',
-      badge: 'Municipal Ready',
-    },
-    {
-      id: 'fire-alarm-detection-system',
-      name: 'Microprocessor Addressable Fire Alarm Control Panel',
-      modelNumber: 'SF-FAP-4Z-LCD',
-      standard: 'IS: 2189 / EN 54-2',
-      tag: 'Intelligent Early Warning',
-      specs: 'Multi-Zone Status LCD · Dual Sounder Circuits · 24-Hour Battery Standby Backup',
-      image: '/assets/aistudio/hero-alarm-panel-final.png',
-      badge: 'Smart Multi-Zone Alarm',
+      id: 'handling-nozzle-pistol',
+      name: 'Ergonomic Pistol Grip Multi-Purpose Firefighting Nozzle',
+      modelNumber: 'SF-PGN-38-FOG',
+      standard: 'EN 15182-2 / NFPA 1964',
+      tag: 'Tactical Selectable Flow',
+      specs: 'Hard Anodized Alloy & SS · Straight Jet to 120° Dense Fog · 100–475 LPM Flow',
+      image: '/assets/aistudio/Handling_Nozzal_0654ccf3.png',
+      badge: 'CE & ISO Certified',
     },
   ];
 
@@ -477,10 +467,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentSlide}
-                    initial={{ opacity: 0, scale: 0.92, y: 18 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 1.05, y: -18 }}
-                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                    initial={{ opacity: 0, scale: 0.97 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.99 }}
+                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                     className="flex flex-col items-center justify-center w-full"
                   >
                     {/* Floating Product Image - significantly enlarged without any background */}
@@ -491,26 +481,16 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <img
                         src={heroSlides[currentSlide].image}
                         alt={heroSlides[currentSlide].name}
-                        className="max-h-full max-w-full w-auto h-auto object-contain drop-shadow-[0_28px_55px_rgba(0,0,0,0.95)] filter brightness-105 contrast-105 transition-transform duration-500 group-hover:scale-108"
+                        className="max-h-full max-w-full w-auto h-auto object-contain drop-shadow-[0_28px_55px_rgba(0,0,0,0.95)] filter brightness-105 contrast-105 transition-transform duration-300 ease-out group-hover:scale-108"
                         loading="eager"
+                        referrerPolicy="no-referrer"
                         onError={(e) => {
                           const target = e.target as HTMLImageElement;
-                          if (!target.src.includes('hero-product-2.png')) {
-                            target.src = '/assets/aistudio/hero-product-2.png';
+                          if (!target.src.includes('DryRyserInlet_f55a8c5f.png')) {
+                            target.src = '/assets/aistudio/DryRyserInlet_f55a8c5f.png';
                           }
                         }}
                       />
-
-                      {/* Floating Spec Tag Badge */}
-                      <div className="absolute top-2 right-2 sm:right-6 flex flex-col items-end gap-1.5 pointer-events-none">
-                        <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-slate-900/90 text-red-400 border border-slate-700 shadow-2xl inline-flex items-center gap-1.5 backdrop-blur-md">
-                          <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                          {heroSlides[currentSlide].badge}
-                        </span>
-                        <span className="text-[11px] font-mono font-bold text-slate-200 bg-slate-950/90 px-2.5 py-0.5 rounded border border-slate-800 shadow">
-                          {heroSlides[currentSlide].standard}
-                        </span>
-                      </div>
 
                       {/* Interactive Hover Overlay */}
                       <div className="absolute inset-0 bg-slate-950/20 backdrop-blur-[1px] opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
@@ -520,60 +500,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                         </span>
                       </div>
                     </div>
-
-                    {/* Product Name & Specs beneath floating item */}
-                    <div className="mt-4 text-center px-4">
-                      <div className="text-xs font-bold text-[#e62f10] uppercase tracking-wider mb-1">
-                        {heroSlides[currentSlide].tag} · {heroSlides[currentSlide].modelNumber}
-                      </div>
-                      <h3
-                        onClick={() => handleSlideProductClick(heroSlides[currentSlide])}
-                        className="text-xl sm:text-2xl font-bold text-white hover:text-red-400 transition-colors cursor-pointer font-heading"
-                      >
-                        {heroSlides[currentSlide].name}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-lg mx-auto font-mono-data line-clamp-1">
-                        {heroSlides[currentSlide].specs}
-                      </p>
-                    </div>
                   </motion.div>
                 </AnimatePresence>
-              </div>
-
-              {/* Slide Navigation Controls & Indicator Dots */}
-              <div className="mt-6 flex items-center justify-between w-full max-w-md px-5 py-2.5 rounded-full bg-slate-900/70 border border-slate-800/90 backdrop-blur-md">
-                <button
-                  onClick={handlePrevSlide}
-                  className="p-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer"
-                  title="Previous Product"
-                  aria-label="Previous Product"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-
-                <div className="flex items-center gap-1.5">
-                  {heroSlides.map((_, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => setCurrentSlide(idx)}
-                      className={`h-2 rounded-full transition-all cursor-pointer ${
-                        currentSlide === idx
-                          ? 'w-7 bg-gradient-to-r from-[#e62f10] to-amber-500'
-                          : 'w-2 bg-slate-700 hover:bg-slate-600'
-                      }`}
-                      aria-label={`Go to slide ${idx + 1}`}
-                    />
-                  ))}
-                </div>
-
-                <button
-                  onClick={handleNextSlide}
-                  className="p-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer"
-                  title="Next Product"
-                  aria-label="Next Product"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
               </div>
 
             </div>
